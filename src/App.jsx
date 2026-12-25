@@ -2,28 +2,28 @@ import React, { useEffect } from "react";
 import "./App.css";
 import { Home } from "./pages/home";
 import { Navbar } from "./components/navbar/navbar.component";
-import { CATEGORIES, Product } from "./components/products/products.model";
+import { CATEGORIES } from "./components/products/products.model";
 import { Route, Routes } from "react-router-dom";
 import { CartPage } from "./pages/cart";
 import { appContext } from "./appContext";
 import { Orders } from "./pages/orders";
 import { NotFoundPage } from "./pages/notFoundPage";
-import { DEFAULT_ORDERS, Order } from "./components/orders/order.model";
+import { DEFAULT_ORDERS } from "./components/orders/order.model";
 
 function App() {
-	const [productsInCart, setProductsInCart] = React.useState<Product[]>(
+	const [productsInCart, setProductsInCart] = React.useState(
 		window.sessionStorage.getItem("cart")
-			? JSON.parse(window.sessionStorage.getItem("cart")!)
+			? JSON.parse(window.sessionStorage.getItem("cart"))
 			: []
 	);
-	const [orders, setOrders] = React.useState<Order[]>(
+	const [orders, setOrders] = React.useState(
 		window.localStorage.getItem("orders")
-			? JSON.parse(window.localStorage.getItem("orders")!)
+			? JSON.parse(window.localStorage.getItem("orders"))
 			: DEFAULT_ORDERS
 	);
-	const [filter, setFilter] = React.useState<string>(CATEGORIES.ALL);
+	const [filter, setFilter] = React.useState(CATEGORIES.ALL);
 
-	const applyFilter = (category: string) => {
+	const applyFilter = (category) => {
 		setFilter(category);
 	};
 

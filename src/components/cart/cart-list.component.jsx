@@ -12,16 +12,16 @@ import { Box } from "@mui/material";
 import classes from "./css/cart-list.module.css";
 import { CalcTotal } from "./calc-total.component";
 import { appContext } from "../../appContext";
-import { useLocation } from 'react-router-dom';
+import { useLocation } from "react-router-dom";
 
-export const CartList: React.FC = () => {
+export const CartList = () => {
 	const { productsInCart } = React.useContext(appContext).cartCTX;
 	const productsGrouped = groupProducts(productsInCart);
 	const location = useLocation();
 
 	const isUserInHome = () => {
 		return location.pathname === "/";
-	}
+	};
 
 	return (
 		<Box sx={{ flexGrow: 1 }}>
@@ -31,7 +31,14 @@ export const CartList: React.FC = () => {
 				elevation={5}
 				square
 			>
-				<Table aria-label="spanning table" className={(isCartEmpty(productsInCart) && isUserInHome()) ? classes["table-body"] : ""}>
+				<Table
+					aria-label="spanning table"
+					className={
+						isCartEmpty(productsInCart) && isUserInHome()
+							? classes["table-body"]
+							: ""
+					}
+				>
 					<TableHead>
 						<TableRow className={classes["table-header"]}>
 							<TableCell>Product</TableCell>
@@ -43,15 +50,12 @@ export const CartList: React.FC = () => {
 					</TableHead>
 					<TableBody>
 						{productsGrouped.map((row) => (
-							<CartItem
-								key={row.id}
-								productInfo={row}
-							/>
+							<CartItem key={row.id} productInfo={row} />
 						))}
 					</TableBody>
 				</Table>
 			</TableContainer>
-			<CalcTotal/>
+			<CalcTotal />
 		</Box>
 	);
 };

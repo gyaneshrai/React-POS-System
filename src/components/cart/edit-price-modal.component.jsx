@@ -5,36 +5,30 @@ import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
 import { IconButton, InputAdornment, TextField } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
-import { ProductsInCart } from "./cart.model";
 import { appContext } from "../../appContext";
 import { generateCustomID } from "../products/products.motor";
 import { countNumberOfSameProducts, deleteProductFromCart } from "./cart.motor";
-import { Product } from "../products/products.model";
-import classes from "./css/edit-price-modal.module.css"
+import classes from "./css/edit-price-modal.module.css";
 
-interface EditPriceModalProps {
-	productInfo: ProductsInCart;
-}
-
-export const EditPriceModal: React.FC<EditPriceModalProps> = (props) => {
+export const EditPriceModal = (props) => {
 	const { desc, unit, id, category, variantName } = props.productInfo;
 	const { productsInCart, setProductsInCart } = React.useContext(appContext).cartCTX;
 	const [open, setOpen] = React.useState(false);
 	const handleOpen = () => setOpen(true);
 	const handleClose = () => setOpen(false);
 
-	const priceRef = React.useRef<HTMLInputElement>(null);
+	const priceRef = React.useRef(null);
 
-	const addCustomProduct = (e: React.FormEvent) => {
+	const addCustomProduct = (e) => {
 		e.preventDefault();
 		const qtyOfOriginalItem = countNumberOfSameProducts(id, productsInCart);
 		const cartWithoutOriginal = deleteProductFromCart(id, productsInCart);
 		const newCustomId = generateCustomID(productsInCart);
-		const newCustomProducts: Product[] = [];
+		const newCustomProducts = [];
 		for (let i = 0; i < qtyOfOriginalItem; i++) {
 			newCustomProducts.push({
 				name: desc,
-				price: parseFloat(priceRef.current!.value),
+				price: parseFloat(priceRef.current.value),
 				category: category,
 				id: newCustomId,
 				variantName: variantName,
@@ -57,7 +51,7 @@ export const EditPriceModal: React.FC<EditPriceModalProps> = (props) => {
 				aria-describedby="modal-modal-description"
 			>
 				<form onSubmit={addCustomProduct}>
-				<Box className={classes["modal-style"]}>
+					<Box className={classes["modal-style"]}>
 						<Typography id="modal-modal-title" variant="h6" component="h2">
 							<strong>Enter a New Price</strong>
 						</Typography>
@@ -78,7 +72,7 @@ export const EditPriceModal: React.FC<EditPriceModalProps> = (props) => {
 							id="product-price-required"
 							label="Price"
 							InputProps={{
-								endAdornment: <InputAdornment position="end">€</InputAdornment>,
+								endAdornment: <InputAdornment position="end">₹</InputAdornment>,
 								inputProps: { min: 0, step: "any" },
 							}}
 							variant="standard"

@@ -4,17 +4,13 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
 import { appContext } from "../../appContext";
-import { PRODUCT_VARIANTS, Product } from "./products.model";
+import { PRODUCT_VARIANTS } from "./products.model";
 import { searchVariantById } from "./products.motor";
 import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 import classes from "./css/modal-select-variant.module.css";
 import { openSnackBarProductAdded } from "../snackbar/snackbar.motor";
 
-interface SelectVariantProps {
-	product: Product;
-}
-
-export const SelectVariant: React.FC<SelectVariantProps> = (props) => {
+export const SelectVariant = (props) => {
 	const { product } = props;
 	const { productsInCart, setProductsInCart } = React.useContext(appContext).cartCTX;
 
@@ -28,14 +24,11 @@ export const SelectVariant: React.FC<SelectVariantProps> = (props) => {
 
 	const [alignment, setAlignment] = React.useState("");
 	const [errorMesage, setErrorMesage] = React.useState(<></>);
-	const handleChangeToggle = (
-		_event: React.MouseEvent<HTMLElement>,
-		newAlignment: string
-	) => {
+	const handleChangeToggle = (_event, newAlignment) => {
 		setAlignment(newAlignment);
 	};
 
-	const addCustomProduct = (e: React.FormEvent) => {
+	const addCustomProduct = (e) => {
 		e.preventDefault();
 		if (alignment === "") {
 			setErrorMesage(

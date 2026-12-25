@@ -1,17 +1,6 @@
-import { Product } from "../products/products.model";
-
-export interface Order {
-	id: string;
-	products: Product[];
-	total: number;
-	date: string;
-	isCompleted: boolean;
-}
-
-
-export const DEFAULT_ORDERS: Order[] = [
+export const DEFAULT_ORDERS = [
 	{
-	id: "#001",
+		id: "#001",
 		products: [
 			{
 				name: "Hot chocolate",
@@ -27,17 +16,17 @@ export const DEFAULT_ORDERS: Order[] = [
 			},
 			{
 				name: "Donut",
-				price: 85.50,
+				price: 85.5,
 				category: "pastries",
 				id: 10,
 			},
 		],
-		total: 235.50,
+		total: 385.5,
 		date: "2024-06-19",
-		isCompleted: false
+		isCompleted: false,
 	},
 	{
-	id: "#002",
+		id: "#002",
 		products: [
 			{
 				name: "Coffee with milk",
@@ -48,19 +37,19 @@ export const DEFAULT_ORDERS: Order[] = [
 			},
 			{
 				name: "Tea",
-				price: 50.50,
+				price: 50.5,
 				category: "hot_drinks",
 				id: 2,
 			},
 			{
 				name: "Tea",
-				price: 50.50,
+				price: 50.5,
 				category: "hot_drinks",
 				id: 2,
 			},
 		],
-		total: 181.00,
+		total: 181.0,
 		date: "2024-06-20",
-		isCompleted: true
-	}
-]
+		isCompleted: true,
+	},
+];

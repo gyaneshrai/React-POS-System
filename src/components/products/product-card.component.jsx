@@ -6,7 +6,6 @@ import {
 	CardMedia,
 	Typography,
 } from "@mui/material";
-import { Product } from "./products.model";
 import classes from "./css/products-card.module.css";
 import { SelectVariant } from "./modal-select-variant.component";
 import React from "react";
@@ -14,15 +13,11 @@ import { appContext } from "../../appContext";
 import { searchProductById } from "./products.motor";
 import { openSnackBarProductAdded } from "../snackbar/snackbar.motor";
 
-interface ProductCardProps {
-	product: Product;
-}
-
-export const ProductCard: React.FC<ProductCardProps> = (props) => {
+export const ProductCard = (props) => {
 	const { name, price, variants } = props.product;
 	const { productsInCart, setProductsInCart } = React.useContext(appContext).cartCTX;
-	
-	const addToCart = (id: number) => {
+
+	const addToCart = (id) => {
 		const productFinded = searchProductById(id);
 		setProductsInCart([...productsInCart, productFinded]);
 	};
@@ -48,7 +43,6 @@ export const ProductCard: React.FC<ProductCardProps> = (props) => {
 		}
 	};
 
-	
 	return (
 		<Card className={classes["card"]}>
 			<CardMedia

@@ -13,7 +13,7 @@ import { NavListDrawer } from "./navbar-list-drawer.component";
 import HomeIcon from "@mui/icons-material/Home";
 import ShoppingBasketIcon from "@mui/icons-material/ShoppingBasket";
 import { NavLink, useLocation } from "react-router-dom";
-import ListAltIcon from '@mui/icons-material/ListAlt';
+import ListAltIcon from "@mui/icons-material/ListAlt";
 
 import React from "react";
 import { appContext } from "../../appContext";
@@ -25,11 +25,7 @@ const drawerLinks = [
 	{ title: "Pastries", filter: "pastries" },
 ];
 
-interface NavBarProps {
-	applyFilter: (category: string) => void;
-}
-
-export const Navbar: React.FC<NavBarProps> = (props) => {
+export const Navbar = (props) => {
 	const { productsInCart } = React.useContext(appContext).cartCTX;
 	const { applyFilter } = props;
 	const [open, setOpen] = useState(false);
@@ -57,7 +53,7 @@ export const Navbar: React.FC<NavBarProps> = (props) => {
 	return (
 		<>
 			<Box sx={{ display: "flex" }}></Box>
-			<AppBar position="sticky" color="default" sx={{backgroundColor:"white"}}>
+			<AppBar position="sticky" color="default" sx={{ backgroundColor: "white" }}>
 				<Toolbar
 					sx={{
 						justifyContent: location.pathname === "/" ? "space-between" : "flex-end",
@@ -80,7 +76,7 @@ export const Navbar: React.FC<NavBarProps> = (props) => {
 							<HomeIcon color="action" />
 						</Button>
 						<Button component={NavLink} to={"/orders"}>
-							<ListAltIcon color="action"/>
+							<ListAltIcon color="action" />
 						</Button>
 						{enableCartButton()}
 					</Box>

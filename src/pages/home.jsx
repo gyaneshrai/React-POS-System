@@ -1,14 +1,9 @@
 import { Container, Grid } from "@mui/material";
 import { ProductsList } from "../components/products/products-list.component";
-import React from "react";
 import { CartList } from "../components/cart/cart-list.component";
 import classes from "./css/home.module.css";
 
-interface MainContainerProps {
-	filter: string;
-}
-
-export const Home: React.FC<MainContainerProps> = (props) => {
+export const Home = (props) => {
 	const { filter } = props;
 
 	return (

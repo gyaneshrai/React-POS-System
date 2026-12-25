@@ -5,12 +5,10 @@ import classes from "./css/calc-total.module.css";
 import React from "react";
 import { appContext } from "../../appContext";
 import { generateNewOrderId, getLastOrderId } from "../orders/order.motor";
-import { useNavigate } from "react-router-dom";
-import { useLocation } from 'react-router-dom';
+import { useNavigate, useLocation } from "react-router-dom";
 import { openSnackBarOrderRegistered } from "../snackbar/snackbar.motor";
 
-
-export const CalcTotal: React.FC = () => {
+export const CalcTotal = () => {
 	const { productsInCart, setProductsInCart } = React.useContext(appContext).cartCTX;
 	const { orders, setOrders } = React.useContext(appContext).orderCTX;
 	const productsGrouped = groupProducts(productsInCart);
@@ -54,7 +52,7 @@ export const CalcTotal: React.FC = () => {
 		setOrders([...orders, newOrder]);
 		setProductsInCart([]);
 		handleClose();
-		if(location.pathname !== "/"){
+		if (location.pathname !== "/") {
 			navigate("/");
 		}
 	};
@@ -63,7 +61,7 @@ export const CalcTotal: React.FC = () => {
 		const lastOrderId = getLastOrderId(orders);
 		const newOrderId = generateNewOrderId(lastOrderId);
 		openSnackBarOrderRegistered(newOrderId);
-	}
+	};
 
 	return (
 		<Paper className={classes["container-total"]} elevation={5} square>

@@ -6,7 +6,6 @@ import {
 	TableRow,
 	Typography,
 } from "@mui/material";
-import { ProductsInCart } from "./cart.model";
 import {
 	ccyFormat,
 	formattedDescription,
@@ -22,21 +21,17 @@ import { EditPriceModal } from "./edit-price-modal.component";
 import classes from "./css/cart-item.module.css";
 import { openSnackBarDeleteProduct } from "../snackbar/snackbar.motor";
 
-interface CartItemProps {
-	productInfo: ProductsInCart;
-}
-
-export const CartItem: React.FC<CartItemProps> = (props) => {
+export const CartItem = (props) => {
 	const { desc, qty, unit, id, category, variantName } = props.productInfo;
 	const { productsInCart, setProductsInCart } =
 		React.useContext(appContext).cartCTX;
 
-	const addQtyToCart = (id: number) => {
+	const addQtyToCart = (id) => {
 		const productFinded = searchProductByIdInCart(id, productsInCart);
 		setProductsInCart([...productsInCart, productFinded]);
 	};
 
-	const subtractQtyFromCart = (id: number) => {
+	const subtractQtyFromCart = (id) => {
 		const newProductsInCart = [...productsInCart];
 		for (let i = newProductsInCart.length - 1; i >= 0; i--) {
 			if (newProductsInCart[i].id === id) {
@@ -47,7 +42,7 @@ export const CartItem: React.FC<CartItemProps> = (props) => {
 		setProductsInCart(newProductsInCart);
 	};
 
-	const deleteFromCart = (id: number) => {
+	const deleteFromCart = (id) => {
 		const newProductsInCart = productsInCart.filter((p) => p.id !== id);
 		setProductsInCart(newProductsInCart);
 	};
